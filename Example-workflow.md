@@ -9,9 +9,18 @@
 * You should have a barcodes fasta/
 
 # Start the pipeline
+If you have more than 1 Gb of data, you'll probably have to split it up before starting.
 
     van.py merge for.fq rev.fq -o merge.fq
     van.py find_primers primers.fa merge.fq -o trim.usr
     van.py trim_primers trim.usr merge.fq -o trim.fq
     van.py demultiplex barcodes.fa trim.fq -o map.fq
     van.py filter map.fq -o filter.fa
+
+If you split, you'll need to concatenate the filtered fasta files before dereplicating.
+
+    van.py derep filter.fa -i prov.json -o derep.fa -m 2
+    van.py seq_table prov.json -o seq.counts
+
+# AhoyTU
+To call OTUs, you might want to try...
